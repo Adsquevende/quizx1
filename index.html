@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz: Quanto Você Pode Ganhar com Meta Ads? | ADS QUE VENDEM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1A2332 0%, #0F1621 100%);
+      color: #ffffff;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    :root {
+      --dark: #1A2332;
+      --cyan: #00D4FF;
+      --orange: #FF6B35;
+      --white: #ffffff;
+      --light: #F5F7FA;
+      --gray: #8B9BB4;
+      --success: #4CAF50;
+    }
+
+    .container {
+      max-width: 700px;
+      width: 100%;
+    }
+
+    .quiz-container {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      border-radius: 20px;
+      padding: 50px 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      animation: slideUp 0.6s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .quiz-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .quiz-logo {
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+
+    .quiz-logo span {
+      color: var(--cyan);
+    }
+
+    .quiz-title {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 15px;
+      line-height: 1.3;
+    }
+
+    .quiz-subtitle {
+      font-size: 16px;
+      color: var(--gray);
+      margin-bottom: 20px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--orange));
+      width: 20%;
+      transition: width 0.3s ease;
+    }
+
+    .question-container {
+      margin-bottom: 30px;
+    }
+
+    .question-number {
+      font-size: 12px;
+      color: var(--cyan);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 25px;
+      line-height: 1.4;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option {
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 16px 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .option:hover {
+      background: rgba(0, 212, 255, 0.1);
+      border-color: var(--cyan);
+      transform: translateX(5px);
+    }
+
+    .option.selected {
+      background: rgba(0, 212, 255, 0.2);
+      border-color: var(--cyan);
+    }
+
+    .option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .option-label {
+      cursor: pointer;
+      display: block;
+      width: 100%;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 40px;
+      justify-content: space-between;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-prev {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      flex: 1;
+    }
+
+    .btn-prev:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, var(--cyan), #00A8CC);
+      color: var(--dark);
+      flex: 1;
+      font-weight: 800;
+    }
+
+    .btn-next:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+    }
+
+    .btn-next:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* RESULTADO */
+    .result-container {
+      text-align: center;
+      animation: slideUp 0.6s ease-out;
+    }
+
+    .result-icon {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    .result-title {
+      font-size: 32px;
+      font-weight: 900;
+      margin-bottom: 15px;
+      background: linear-gradient(135deg, var(--cyan), var(--orange));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .result-message {
+      font-size: 18px;
+      color: var(--gray);
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .result-highlight {
+      background: rgba(0, 212, 255, 0.15);
+      border-left: 4px solid var(--cyan);
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      text-align: left;
+    }
+
+    .result-highlight strong {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .btn-cta {
+      background: linear-gradient(135deg, var(--orange), #FF8A50);
+      color: var(--white);
+      padding: 18px 40px;
+      font-size: 18px;
+      font-weight: 800;
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .quiz-container {
+        padding: 30px 20px;
+      }
+
+      .quiz-title {
+        font-size: 24px;
+      }
+
+      .question-text {
+        font-size: 18px;
+      }
+
+      .option {
+        padding: 14px 16px;
+        font-size: 15px;
+      }
+
+      .button-group {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .result-title {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="quiz-container">
+      <!-- QUIZ FORM -->
+      <form id="quizForm">
+        <!-- HEADER -->
+        <div class="quiz-header">
+          <div class="quiz-logo">ADS <span>QUE VENDEM</span></div>
+          <h1 class="quiz-title">Quanto Você Pode Ganhar com Meta Ads?</h1>
+          <p class="quiz-subtitle">Responda 5 perguntas rápidas e descubra seu potencial de faturamento</p>
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- QUESTION 1 -->
+        <div class="question-container" id="q1">
+          <div class="question-number">Pergunta 1 de 5</div>
+          <div class="question-text">Qual é o seu nível de experiência com Meta Ads?</div>
+          <div class="options">
+            <label class="option">
+              <input type="radio" name="q1" value="iniciante">
+              <span class="option-label">Sou iniciante, nunca criei um anúncio</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q1" value="basico">
+              <span class="option-label">Tenho experiência básica, mas sem resultados</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q1" value="intermediario">
+              <span class="option-label">Tenho experiência intermediária</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q1" value="avancado">
+              <span class="option-label">Sou avançado, já gero vendas</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- QUESTION 2 -->
+        <div class="question-container hidden" id="q2">
+          <div class="question-number">Pergunta 2 de 5</div>
+          <div class="question-text">Qual é o seu produto/serviço?</div>
+          <div class="options">
+            <label class="option">
+              <input type="radio" name="q2" value="infoproduto">
+              <span class="option-label">Infoproduto (Ebook, Curso, etc)</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q2" value="servico">
+              <span class="option-label">Serviço (Consultoria, Agência, etc)</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q2" value="ecommerce">
+              <span class="option-label">E-commerce (Produtos físicos)</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q2" value="outro">
+              <span class="option-label">Outro</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- QUESTION 3 -->
+        <div class="question-container hidden" id="q3">
+          <div class="question-number">Pergunta 3 de 5</div>
+          <div class="question-text">Quanto você está disposto a investir em anúncios por mês?</div>
+          <div class="options">
+            <label class="option">
+              <input type="radio" name="q3" value="ate500">
+              <span class="option-label">Até R$ 500</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q3" value="500-1000">
+              <span class="option-label">R$ 500 a R$ 1.000</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q3" value="1000-5000">
+              <span class="option-label">R$ 1.000 a R$ 5.000</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q3" value="acima5000">
+              <span class="option-label">Acima de R$ 5.000</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- QUESTION 4 -->
+        <div class="question-container hidden" id="q4">
+          <div class="question-number">Pergunta 4 de 5</div>
+          <div class="question-text">Qual é seu maior desafio atualmente?</div>
+          <div class="options">
+            <label class="option">
+              <input type="radio" name="q4" value="criatividade">
+              <span class="option-label">Criar anúncios que chamem atenção</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q4" value="segmentacao">
+              <span class="option-label">Segmentar o público correto</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q4" value="conversao">
+              <span class="option-label">Converter visitantes em clientes</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q4" value="escala">
+              <span class="option-label">Escalar os anúncios que funcionam</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- QUESTION 5 -->
+        <div class="question-container hidden" id="q5">
+          <div class="question-number">Pergunta 5 de 5</div>
+          <div class="question-text">Qual é sua meta de faturamento mensal?</div>
+          <div class="options">
+            <label class="option">
+              <input type="radio" name="q5" value="ate5k">
+              <span class="option-label">Até R$ 5.000</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q5" value="5k-15k">
+              <span class="option-label">R$ 5.000 a R$ 15.000</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q5" value="15k-50k">
+              <span class="option-label">R$ 15.000 a R$ 50.000</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q5" value="acima50k">
+              <span class="option-label">Acima de R$ 50.000</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="button-group" id="buttonGroup">
+          <button type="button" class="btn btn-prev hidden" id="btnPrev" onclick="previousQuestion()">← Anterior</button>
+          <button type="button" class="btn btn-next" id="btnNext" onclick="nextQuestion()">Próxima →</button>
+        </div>
+      </form>
+
+      <!-- RESULTADO -->
+      <div id="resultContainer" class="result-container hidden">
+        <div class="result-icon" id="resultIcon">🎯</div>
+        <h2 class="result-title" id="resultTitle">Excelente Potencial!</h2>
+        <p class="result-message" id="resultMessage">Com base nas suas respostas, você tem um grande potencial de faturamento com Meta Ads.</p>
+        
+        <div class="result-highlight">
+          <strong id="resultHighlight">Você pode ganhar entre R$ 5.000 a R$ 20.000 por mês</strong> seguindo a estratégia correta do "ADS QUE VENDEM".
+        </div>
+
+        <p class="result-message">O próximo passo é aprender a estrutura comprovada que funciona. Vamos te mostrar exatamente como fazer isso:</p>
+
+        <button class="btn btn-cta" onclick="redirectToLanding()">Quero Acessar o Guia Completo Agora →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentQuestion = 1;
+    const totalQuestions = 5;
+    const answers = {};
+
+    // Atualizar opções selecionadas visualmente
+    document.querySelectorAll('.option input[type="radio"]').forEach(input => {
+      input.addEventListener('change', function() {
+        const parent = this.closest('.option');
+        parent.parentElement.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+        parent.classList.add('selected');
+        answers[this.name] = this.value;
+      });
+    });
+
+    function updateProgress() {
+      const progress = (currentQuestion / totalQuestions) * 100;
+      document.getElementById('progressFill').style.width = progress + '%';
+    }
+
+    function showQuestion(questionNum) {
+      document.querySelectorAll('.question-container').forEach(q => q.classList.add('hidden'));
+      document.getElementById('q' + questionNum).classList.remove('hidden');
+      
+      updateProgress();
+
+      // Mostrar/esconder botões
+      document.getElementById('btnPrev').classList.toggle('hidden', questionNum === 1);
+      document.getElementById('btnNext').textContent = questionNum === totalQuestions ? 'Ver Resultado →' : 'Próxima →';
+    }
+
+    function nextQuestion() {
+      const currentAnswer = document.querySelector(`input[name="q${currentQuestion}"]:checked`);
+      if (!currentAnswer) {
+        alert('Por favor, selecione uma opção para continuar.');
+        return;
+      }
+
+      if (currentQuestion < totalQuestions) {
+        currentQuestion++;
+        showQuestion(currentQuestion);
+      } else {
+        showResult();
+      }
+    }
+
+    function previousQuestion() {
+      if (currentQuestion > 1) {
+        currentQuestion--;
+        showQuestion(currentQuestion);
+      }
+    }
+
+    function showResult() {
+      document.getElementById('quizForm').classList.add('hidden');
+      document.getElementById('resultContainer').classList.remove('hidden');
+      
+      // Lógica de resultado baseada nas respostas
+      const experience = answers.q1;
+      const budget = answers.q3;
+      const goal = answers.q5;
+
+      let resultTitle = 'Excelente Potencial!';
+      let resultMessage = 'Com base nas suas respostas, você tem um grande potencial de faturamento com Meta Ads.';
+      let resultHighlight = 'Você pode ganhar entre R$ 5.000 a R$ 20.000 por mês';
+      let resultIcon = '🎯';
+
+      if (experience === 'iniciante') {
+        resultTitle = 'Você Está no Lugar Certo!';
+        resultMessage = 'Mesmo sendo iniciante, você tem todo o potencial para dominar Meta Ads. Muitos começaram do zero e hoje ganham R$ 10k+ por mês.';
+        resultHighlight = 'Com a estratégia correta, você pode ganhar R$ 5.000 a R$ 15.000 no primeiro mês.';
+        resultIcon = '🚀';
+      } else if (experience === 'avancado') {
+        resultTitle = 'Hora de Escalar!';
+        resultMessage = 'Você já tem experiência. Agora é hora de otimizar e escalar para ganhos ainda maiores.';
+        resultHighlight = 'Você pode facilmente alcançar R$ 20.000 a R$ 50.000+ por mês.';
+        resultIcon = '📈';
+      }
+
+      if (goal === 'acima50k') {
+        resultHighlight = 'Você pode alcançar R$ 50.000+ por mês com a estratégia de escala avançada.';
+      }
+
+      document.getElementById('resultIcon').textContent = resultIcon;
+      document.getElementById('resultTitle').textContent = resultTitle;
+      document.getElementById('resultMessage').textContent = resultMessage;
+      document.getElementById('resultHighlight').textContent = resultHighlight;
+    }
+
+    function redirectToLanding() {
+      // Redirecionar para sua landing page (altere a URL conforme necessário)
+      window.location.href = 'https://adsquevende.github.io/Landing-Page-Responsibe/';
+    }
+
+    // Inicializar
+    showQuestion(1);
+  </script>
+</body>
+</html>
